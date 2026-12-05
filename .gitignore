@@ -1,0 +1,13 @@
+# Local dependencies and build results
+**/node_modules/
+client/dist/
+client/coverage/
+server/coverage/
+
+# Local configuration and temporary files
+**/.env
+**/.env.*
+!**/.env.example
+temp/
+*.log
+server/storage/
