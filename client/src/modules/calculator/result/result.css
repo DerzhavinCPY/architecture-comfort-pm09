@@ -1,0 +1,320 @@
+.calc-result {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--color-text, #1d3029);
+  background: #fff;
+  border: 1px solid var(--color-border, #dce5df);
+  border-radius: var(--radius, 1rem);
+  box-shadow: 0 12px 40px rgb(23 53 39 / 5%);
+}
+
+.calc-result__header {
+  margin-bottom: 1.5rem;
+}
+
+.calc-result__eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--color-primary, #214f3e);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.calc-result__header h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.calc-result__empty {
+  padding-top: 0.25rem;
+}
+
+.calc-result__illustration {
+  display: grid;
+  width: 6rem;
+  height: 6rem;
+  margin: 0 0 1.5rem;
+  place-items: center;
+  color: var(--color-primary, #214f3e);
+  background: #eff5f0;
+  border-radius: 50%;
+}
+
+.calc-result__illustration svg {
+  width: 4.5rem;
+  height: 4.5rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.calc-result__intro {
+  margin: 0;
+  color: #526459;
+  line-height: 1.65;
+}
+
+.calc-result__steps {
+  display: grid;
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--color-border, #dce5df);
+  list-style: none;
+}
+
+.calc-result__steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.calc-result__steps span {
+  color: var(--color-primary, #214f3e);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-result__total {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  color: #fff;
+  background: var(--color-primary, #214f3e);
+  border-radius: 0.75rem;
+}
+
+.calc-result__total-label,
+.calc-result__currency {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.calc-result__total strong {
+  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.calc-result__currency {
+  margin-top: 0.3rem;
+  opacity: 0.85;
+}
+
+.calc-result__breakdown {
+  margin: 1.5rem 0 0;
+}
+
+.calc-result__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--color-border, #dce5df);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.calc-result__line dt {
+  color: #526459;
+  overflow-wrap: anywhere;
+}
+
+.calc-result__line dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.calc-result__note {
+  margin: 1rem 0 1.5rem;
+  color: #526459;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.calc-result__button {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.15rem;
+  color: #fff;
+  background: var(--color-primary, #214f3e);
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.calc-result > .calc-result__button {
+  width: 100%;
+}
+
+.calc-result__button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.calc-result__button:focus-visible,
+.calc-result__email-controls input:focus-visible,
+.calc-result__receipt a:focus-visible {
+  outline: 3px solid var(--color-accent, #ba7d35);
+  outline-offset: 3px;
+}
+
+.calc-result__button:disabled,
+.calc-result__email-controls input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.calc-result__notice,
+.calc-result__error,
+.calc-result__receipt {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e8cf9b;
+  border-radius: 0.5rem;
+  color: #6c4a0b;
+  background: #fff8e9;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.calc-result__error {
+  color: #9c2922;
+  background: #fff2f0;
+  border-color: #efc6c1;
+}
+
+.calc-result__saved {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  color: var(--color-primary, #214f3e);
+  background: #eff5f0;
+  border-radius: 0.5rem;
+  line-height: 1.5;
+}
+
+.calc-result__saved > span {
+  font-weight: 700;
+}
+
+.calc-result__saved strong {
+  font-size: 0.95rem;
+}
+
+.calc-result__saved p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+}
+
+.calc-result__email-form {
+  margin-top: 1.75rem;
+}
+
+.calc-result__email-form label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.calc-result__email-hint {
+  margin: 0.4rem 0 0.9rem;
+  color: #526459;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.calc-result__email-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+}
+
+.calc-result__email-controls input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: 0.75rem;
+  color: var(--color-text, #1d3029);
+  background: #fff;
+  border: 1px solid var(--color-border, #dce5df);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.calc-result__email-controls input[aria-invalid='true'] {
+  border-color: #b64236;
+}
+
+.calc-result__field-error {
+  margin: 0.5rem 0 0;
+  color: #9c2922;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.calc-result__receipt {
+  color: var(--color-primary, #214f3e);
+  background: #eff5f0;
+  border-color: var(--color-border, #dce5df);
+}
+
+.calc-result__receipt p {
+  margin: 0;
+}
+
+.calc-result__receipt a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.calc-result__status {
+  color: #526459;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.calc-result__status p {
+  margin: 1rem 0 0;
+}
+
+@media (max-width: 480px) {
+  .calc-result__email-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calc-result__line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .calc-result__line dd {
+    text-align: left;
+  }
+}
