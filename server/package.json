@@ -1,0 +1,22 @@
+{
+  "name": "house-construction-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Сервер сайта строительной компании",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongodb": "^7.0.0",
+    "mongodb-memory-server-core": "^11.4.0",
+    "nodemailer": "^10.6.3",
+    "mailparser": "^3.7.0",
+    "smtp-server": "^3.21.9"
+  }
+}
