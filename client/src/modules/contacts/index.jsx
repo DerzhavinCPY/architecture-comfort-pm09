@@ -66,7 +66,7 @@ function OfficeMap({ company }) {
         <img
           className="contacts-map-image"
           src={mapImage}
-          alt={locationIsVerified ? "Карта расположения офиса" : "Схема из предоставленных материалов"}
+          alt={locationIsVerified ? "Карта расположения офиса" : "Схема района"}
           width={800}
           height={314}
           loading="lazy"
@@ -75,7 +75,7 @@ function OfficeMap({ company }) {
       )}
       {!locationIsVerified && (
         <p className="contacts-map-note">
-          {mapImage && "Схема из предоставленных материалов. "}
+          {mapImage && "Схема района. "}
           Точное местоположение офиса пока не подтверждено.
         </p>
       )}
