@@ -11,7 +11,7 @@ export function createApp({ db = null, clientDist = readConfig().clientDist } = 
   const app = express();
   app.locals.db = db;
   app.disable('x-powered-by');
-  // Technical body limit protects resources; it is not an exam field restriction.
+  // Limit JSON request bodies to protect server resources.
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
