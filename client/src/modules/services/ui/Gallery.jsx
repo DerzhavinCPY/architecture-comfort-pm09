@@ -13,7 +13,7 @@ export default function Gallery({ items = [] }) {
       <h2 id="services-gallery-title">Фотогалерея</h2>
       {items.length > 0 ? (
         <>
-          <p className="services-gallery-intro">Фотографии домов из предоставленных материалов.</p>
+          <p className="services-gallery-intro">Дома и этапы строительства.</p>
           <div className="services-gallery-grid">
             {items.map(({ id, src, alt }) => {
               const [width, height] = dimensionsBySource[src] ?? []
