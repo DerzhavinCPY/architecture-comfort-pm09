@@ -1,0 +1,119 @@
+name: architecture-comfort
+
+services:
+  app:
+    image: architecture-comfort-app:production
+    build:
+      context: ../..
+      dockerfile: server/deployment/Dockerfile
+    init: true
+    user: "1000:1000"
+    mem_limit: 512m
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - path: ../../config/app.env
+        required: true
+        format: raw
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3001"
+      TZ: Europe/Samara
+      MONGODB_LOCAL: "false"
+      SMTP_MODE: smtp
+      SMTP_TEST_MODE: "false"
+    ports:
+      - "127.0.0.1:18083:3001"
+    volumes:
+      - type: bind
+        source: ../../runtime/mail
+        target: /app/server/storage/mail
+        bind:
+          create_host_path: false
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - app-egress
+      - data-internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/api/content', { signal: AbortSignal.timeout(3000) }).then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  mongo:
+    image: mongo:8.2.6@sha256:9c97228da610a4a1a407e34fe790dcdf5a4273c1e84d1c74cd2231b72881ffca
+    user: "999:999"
+    mem_limit: 1536m
+    restart: unless-stopped
+    stop_grace_period: 60s
+    command: ["mongod", "--auth", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.5"]
+    env_file:
+      - path: ../../config/mongo.env
+        required: true
+        format: raw
+    environment:
+      TZ: Europe/Samara
+    volumes:
+      - type: bind
+        source: ../../runtime/mongodb
+        target: /data/db
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./mongo-init.js
+        target: /docker-entrypoint-initdb.d/10-app-user.js
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /data/configdb:uid=999,gid=999,mode=0700,size=16m
+    networks:
+      - data-internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --host
+        - 127.0.0.1
+        - --port
+        - "27017"
+        - --eval
+        - "try { const target = db.getSiblingDB(process.env.DATABASE_NAME); const auth = target.auth(process.env.DATABASE_APP_USERNAME, process.env.DATABASE_APP_PASSWORD); if (!auth || (typeof auth === 'object' && auth.ok !== 1)) quit(1); quit(target.runCommand({ ping: 1 }).ok === 1 ? 0 : 1); } catch { quit(1); }"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  app-egress:
+    driver: bridge
+  data-internal:
+    driver: bridge
+    internal: true
